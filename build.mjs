@@ -15,6 +15,7 @@ export const SITE = {
   appStore: "https://apps.apple.com/in/app/shopswiftly-compare-e-marts/id6745510972", // India's App Store only
   email: "developer@shop-swiftly.in",
   impactVerification: "fca3ae26-f06c-4924-85ed-705ad912752d",
+  profiles: ["https://www.instagram.com/shopswiftlyhq", "https://www.reddit.com/r/shopswiftlyhq", "https://www.linkedin.com/company/shopswiftlyhq"],
   analyticsId: "G-C6RSFPLFLC", // the "shopswiftly (web)" stream, which the web app reports to as well
 };
 
@@ -88,7 +89,7 @@ function page({ path, title, description, body, head = "", type = "website", noi
     .replaceAll("{{email}}", () => SITE.email)
     .replaceAll("{{year}}", () => String(new Date().getUTCFullYear()))
     .replace("{{styles}}", () => createHash("sha256").update(read("src/styles.css")).digest("hex").slice(0, 8)) // browsers keep the file until this changes
-    .replace("{{robots}}", () => (noindex ? '<meta name="robots" content="noindex">' : ""))
+    .replace("{{robots}}", () => (noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large">'))
     .replace("{{nav}}", () => [nav("/#how", "How it works", "how"), nav("/#uae", "In the UAE", "uae"), nav("/blog/", "Blog", "blog")].join("\n        "))
     .replace("{{head}}", () => head)
     .replace("{{analytics}}", () => (track ? analytics : ""))
@@ -129,12 +130,12 @@ export function build({ drafts = false, into = "dist" } = {}) {
   out("styles.css", read("src/styles.css"));
 
   const posts = readPosts(drafts);
-  const org = { "@type": "Organization", "@id": `${SITE.url}/#org`, name: "ShopSwiftly", url: `${SITE.url}/`, logo: `${SITE.url}/apple-touch-icon.png` };
+  const org = { "@type": "Organization", "@id": `${SITE.url}/#org`, name: "ShopSwiftly", url: `${SITE.url}/`, logo: `${SITE.url}/apple-touch-icon.png`, description: "ShopSwiftly is an app that compares grocery prices across delivery stores in India and the UAE.", email: SITE.email, sameAs: [SITE.play, SITE.appStore, ...SITE.profiles] };
 
   out("index.html", page({
     path: "/",
     title: "ShopSwiftly: compare grocery prices in India and the UAE",
-    description: "Search once and see the price at every store. Blinkit, Instamart, Zepto, BigBasket, Amazon, Flipkart, JioMart and DMart in India; Carrefour, noon and Amazon.ae in the UAE.",
+    description: "See every store’s grocery price in one search: Blinkit, Zepto, Instamart, BigBasket and more in India, and Carrefour, noon and Amazon.ae in the UAE.",
     body: fill(read("src/home.html")).replace("{{posts}}", () => posts.length
       ? `<section class="latest wrap" aria-labelledby="latest-h"><h2 id="latest-h">From the blog</h2>${postList(posts.slice(0, 3), 3)}</section>` : ""),
     head: jsonLd({
@@ -157,11 +158,11 @@ export function build({ drafts = false, into = "dist" } = {}) {
     const others = posts.filter((o) => o !== p).slice(0, 2);
     out(`blog/${p.slug}/index.html`, page({
       path: p.path, current: "blog", type: "article", noindex: p.draft,
-      title: `${p.title} | ShopSwiftly`, description: p.description,
+      title: p.title.length > 46 ? p.title : `${p.title} | ShopSwiftly`, description: p.description,
       head: jsonLd({
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: SITE.url + p.path, image: `${SITE.url}/og.png`, author: org, publisher: org },
+          { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: SITE.url + p.path, image: `${SITE.url}/og.png`, inLanguage: "en", author: org, publisher: org },
           { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Blog", item: `${SITE.url}/blog/` }, { "@type": "ListItem", position: 2, name: p.title, item: SITE.url + p.path }] }],
       }),
       body: `<article class="post wrap">
@@ -208,6 +209,8 @@ export function build({ drafts = false, into = "dist" } = {}) {
 
   const urls = [["/"], ["/blog/", posts[0]?.updated || posts[0]?.date], ...posts.filter((p) => !p.draft).map((p) => [p.path, p.updated || p.date]), ["/privacy/"]];
   out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE.url}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
+  const day = (d) => new Date(`${d}T00:00:00Z`).toUTCString();
+  out("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>ShopSwiftly blog</title><link>${SITE.url}/blog/</link><description>Plain guides to paying less for groceries in India and the UAE.</description><language>en</language>\n<atom:link href="${SITE.url}/feed.xml" rel="self" type="application/rss+xml"/>\n${posts.filter((p) => !p.draft).map((p) => `<item><title>${esc(p.title)}</title><link>${SITE.url}${p.path}</link><guid>${SITE.url}${p.path}</guid><pubDate>${day(p.date)}</pubDate><description>${esc(p.description)}</description></item>`).join("\n")}\n</channel></rss>\n`);
   out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
   return { posts };
 }
