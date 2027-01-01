@@ -12,6 +12,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 export const SITE = {
   url: "https://shopswiftly.in",
   play: "https://play.google.com/store/apps/details?id=com.soartech.shopswiftly.shopswiftly",
+  // Google Play passes this on to the app, so Google Analytics shows installs that came from the website.
+  playFrom: "&amp;referrer=utm_source%3Dshopswiftly.in%26utm_medium%3Dwebsite",
   appStore: "https://apps.apple.com/in/app/shopswiftly-compare-e-marts/id6745510972", // India's App Store only
   email: "developer@shop-swiftly.in",
   impactVerification: "fca3ae26-f06c-4924-85ed-705ad912752d",
@@ -96,7 +98,7 @@ function page({ path, title, description, body, head = "", type = "website", noi
     .replace("{{body}}", () => body);
 }
 
-const fill = (html) => html.replaceAll("{{play}}", SITE.play).replaceAll("{{appStore}}", SITE.appStore).replaceAll("{{email}}", SITE.email);
+const fill = (html) => html.replaceAll("{{play}}", SITE.play + SITE.playFrom).replaceAll("{{appStore}}", SITE.appStore).replaceAll("{{email}}", SITE.email);
 
 const postList = (posts, level) => `<ol class="post-list">${posts.map((p) => `
   <li>
