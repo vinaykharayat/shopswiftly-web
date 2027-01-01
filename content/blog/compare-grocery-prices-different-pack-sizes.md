@@ -2,6 +2,8 @@
 title: How to compare grocery prices when the packs are different sizes
 description: The cheapest pack on the screen is often not the cheapest food. One small sum settles it, and it takes ten seconds.
 date: 2027-01-01
+imageAlt: Three tea packs on a shop shelf. 100 g for ₹60 is ₹60 per 100 g, 250 g for ₹140 is ₹56 (best value), and 500 g for ₹290 is ₹58.
+imageCaption: The middle pack wins here. The prices are made up to show the sum.
 ---
 
 You want sunflower oil. One app shows a pouch for ₹135, another shows a bottle for ₹149. The pouch looks cheaper. Then you notice that the pouch is 850 g and the bottle is 1 litre, and now you need a calculator.

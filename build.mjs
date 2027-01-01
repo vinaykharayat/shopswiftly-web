@@ -2,7 +2,7 @@
 //   npm run build            the live site: posts marked `draft: true` are left out
 //   npm run dev              local preview on http://localhost:4321, drafts included
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
@@ -26,6 +26,17 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const longDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** A picture's address changes with the picture, so browsers and social apps never keep showing an old one. */
+const picture = (path) => `${path}?v=${createHash("sha256").update(readFileSync(join(ROOT, "static", path))).digest("hex").slice(0, 8)}`;
+/** Width and height of a WebP file made by `npm run art`, so the page keeps its place free while the picture loads. */
+const webpSize = (path) => {
+  const b = readFileSync(join(ROOT, "static", path));
+  const at = b.indexOf("VP8 ");
+  if (at < 0) throw new Error(`${path}: make it with "npm run art"`);
+  return `width="${b.readUInt16LE(at + 14) & 0x3fff}" height="${b.readUInt16LE(at + 16) & 0x3fff}"`;
+};
+const HOME_PICTURE = { src: "/og.png", alt: "Every store’s price. One search. Milk, atta, eggs and oil on a shop shelf." };
 
 /** Headings get ids, so a section can be linked to. */
 const markdown = (options = {}) =>
@@ -58,7 +69,10 @@ function readPosts(drafts) {
     for (const key of ["date", "updated"]) if (meta[key] && !/^\d{4}-\d{2}-\d{2}$/.test(meta[key])) throw new Error(`${file}: "${key}" must look like 2027-01-31`);
     const slug = file.replace(/\.md$/, "");
     if (slug !== slugify(slug)) throw new Error(`${file}: name it with small letters, numbers and hyphens only, since it becomes the address`);
-    return { ...meta, slug, draft: meta.draft === "true", path: `/blog/${slug}/`, body: m[2], minutes: Math.max(1, Math.round(m[2].split(/\s+/).length / 220)) };
+    const image = `/img/blog/${slug}`;
+    const drawn = existsSync(join(ROOT, "static", `${image}.png`));
+    if (drawn !== Boolean(meta.imageAlt)) throw new Error(`${file}: a post's picture needs both "imageAlt" in the top block and static${image}.png`);
+    return { ...meta, slug, image: drawn && image, draft: meta.draft === "true", path: `/blog/${slug}/`, body: m[2], minutes: Math.max(1, Math.round(m[2].split(/\s+/).length / 220)) };
   });
   return posts.filter((p) => drafts || !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
@@ -79,14 +93,15 @@ const analytics = `<script>
     }
   </script>`;
 
-function page({ path, title, description, body, head = "", type = "website", noindex = false, track = true, current = "" }) {
+function page({ path, title, description, body, head = "", type = "website", noindex = false, track = true, current = "", share = HOME_PICTURE }) {
   const nav = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
   return read("src/layout.html")
     .replaceAll("{{title}}", () => esc(title))
     .replaceAll("{{description}}", () => esc(description))
     .replaceAll("{{canonical}}", () => SITE.url + path)
     .replaceAll("{{type}}", () => type)
-    .replaceAll("{{site}}", () => SITE.url)
+    .replace("{{image}}", () => SITE.url + picture(share.src))
+    .replace("{{imageAlt}}", () => esc(share.alt))
     .replaceAll("{{impact}}", () => SITE.impactVerification)
     .replaceAll("{{email}}", () => SITE.email)
     .replaceAll("{{year}}", () => String(new Date().getUTCFullYear()))
@@ -158,13 +173,20 @@ export function build({ drafts = false, into = "dist" } = {}) {
   const md = markdown();
   for (const p of posts) {
     const others = posts.filter((o) => o !== p).slice(0, 2);
+    const share = p.image ? { src: `${p.image}.png`, alt: p.imageAlt } : HOME_PICTURE;
+    const figure = p.image ? `<figure class="post-picture">
+    <picture>
+      <source media="(max-width: 37rem)" srcset="${picture(`${p.image}-phone.webp`)}" ${webpSize(`${p.image}-phone.webp`)}>
+      <img src="${picture(`${p.image}.webp`)}" ${webpSize(`${p.image}.webp`)} alt="${esc(p.imageAlt)}">
+    </picture>${p.imageCaption ? `\n    <figcaption>${esc(p.imageCaption)}</figcaption>` : ""}
+  </figure>` : "";
     out(`blog/${p.slug}/index.html`, page({
-      path: p.path, current: "blog", type: "article", noindex: p.draft,
+      path: p.path, current: "blog", type: "article", noindex: p.draft, share,
       title: p.title.length > 46 ? p.title : `${p.title} | ShopSwiftly`, description: p.description,
       head: jsonLd({
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: SITE.url + p.path, image: `${SITE.url}/og.png`, inLanguage: "en", author: org, publisher: org },
+          { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: SITE.url + p.path, image: SITE.url + picture(share.src), inLanguage: "en", author: org, publisher: org },
           { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Blog", item: `${SITE.url}/blog/` }, { "@type": "ListItem", position: 2, name: p.title, item: SITE.url + p.path }] }],
       }),
       body: `<article class="post wrap">
@@ -173,6 +195,7 @@ export function build({ drafts = false, into = "dist" } = {}) {
     <h1>${esc(p.title)}</h1>
     <p class="standfirst">${esc(p.description)}</p>
   </header>
+  ${figure}
   <div class="prose">${md.parse(p.body)}</div>
   <aside class="post-cta"><p>ShopSwiftly searches every store at once and puts the lowest price first.</p><a class="button" href="/#get">Get the app</a></aside>
   ${others.length ? `<section class="more"><h2>Read next</h2>${postList(others, 3)}</section>` : ""}

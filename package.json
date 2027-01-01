@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "node serve.mjs",
     "build": "node build.mjs",
+    "art": "node art/render.mjs",
     "deploy": "node deploy/publish.mjs"
   },
   "dependencies": {
     "marked": "^18.4.5"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

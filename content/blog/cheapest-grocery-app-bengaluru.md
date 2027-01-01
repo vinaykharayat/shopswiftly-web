@@ -2,6 +2,8 @@
 title: Which grocery app is cheapest in Bengaluru? 7 compared
 description: No single app wins. We compared 14 everyday items at Blinkit, Zepto, BigBasket, Instamart, Flipkart, JioMart and DMart in Bengaluru (Bangalore).
 date: 2027-01-01
+imageAlt: Coconut oil, 1 litre, on a shop shelf with four price tags: JioMart ₹431 (lowest), DMart ₹435, BigBasket ₹449 and Flipkart ₹540.
+imageCaption: Parachute coconut oil, 1 litre, in Bengaluru on 29 December 2026.
 ---
 
 **No single app is the cheapest in Bengaluru.** We compared the prices of 14 everyday items at seven stores. DMart had the lowest price on 5 of the 9 items we found there and JioMart on 5 of 8, counting ties. But Flipkart, Zepto, DMart, JioMart and Blinkit each had the single lowest price on at least one item.
