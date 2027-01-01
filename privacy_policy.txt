@@ -985,8 +985,7 @@ When You open a product link in the Service, We may:
     understand which comparisons are useful, to build the trending-searches
     and most-visited-store lists, to detect abuse, and to improve Our results.
 
-  * Append an affiliate or store identifier to the destination URL — for
-    example, Our Amazon Associates store id "shopswiftly02-21" — so that the
+  * Append an affiliate or store identifier to the destination URL so that the
     Marketplace can attribute the visit, and any resulting purchase, to Us.
 
 This identifier tells the Marketplace that You arrived from ShopSwiftly. We do
