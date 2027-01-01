@@ -714,8 +714,7 @@ change; We will update this list when it does.
     Your app version, platform and patch status in order to determine whether
     an update applies. Provider policy: https://shorebird.dev/privacy/
 
-  * Amazon Associates and other affiliate and referral networks (see
-    "Affiliate Links and Commissions").
+  * Affiliate and referral networks (see "Affiliate Links and Commissions").
 
 Money transfer companies (Tabby, Careem Pay, botim/PayBy, Remitly and Wise)
 are not Our Service Providers. Your device contacts them directly, and each
@@ -1119,10 +1118,9 @@ takes over its role.
 Affiliate Links and Commissions
 -------------------------------
 
-ShopSwiftly participates in third-party affiliate and referral programs,
-including the Amazon Associates Program. As an Amazon Associate, We earn from
-qualifying purchases. (In this section, "affiliate" refers to these marketing
-programs, and not to the defined term "Affiliate" used elsewhere in this
+Some of the links to Marketplaces are affiliate links. As an Amazon Associate,
+We earn from qualifying purchases. (In this section, "affiliate" refers to
+these links, and not to the defined term "Affiliate" used elsewhere in this
 Privacy Policy.)
 
 When You open a product link in the Service, We may:
@@ -1138,9 +1136,8 @@ When You open a product link in the Service, We may:
 
 This identifier tells the Marketplace that You arrived from ShopSwiftly. We do
 not receive Your order details, payment information or the contents of Your
-cart from these Marketplaces; We may receive aggregated reports showing the
-number of clicks, orders and commissions earned. Using an affiliate link never
-changes the price You pay.
+cart from these Marketplaces; We may receive aggregated reports that do not
+identify You. Using an affiliate link never changes the price You pay.
 
 Once You leave the Service, the destination site's own privacy policy, cookie
 and advertising practices apply to Your visit — see "Links to Other Websites"
