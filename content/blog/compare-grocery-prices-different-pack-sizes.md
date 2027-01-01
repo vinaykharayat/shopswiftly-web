@@ -2,12 +2,11 @@
 title: How to compare grocery prices when the packs are different sizes
 description: The cheapest pack on the screen is often not the cheapest food. One small sum settles it, and it takes ten seconds.
 date: 2027-01-01
-draft: true
 ---
 
 You want sunflower oil. One app shows a pouch for ₹135, another shows a bottle for ₹149. The pouch looks cheaper. Then you notice that the pouch is 850 g and the bottle is 1 litre, and now you need a calculator.
 
-This is the most common way to overpay for groceries without noticing. Here is how to stop doing it.
+This is an easy way to overpay for groceries without noticing. Here is how to stop doing it.
 
 ## Divide, then compare
 
