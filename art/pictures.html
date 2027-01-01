@@ -2,30 +2,29 @@
 <!-- The site's pictures, drawn in HTML. `npm run art` turns them into the files in static/ (see render.mjs).
      Three shapes: "share" (1200 x 630, the preview in chats and social apps), "wide" and "phone" (inside the post). -->
 <meta charset="utf-8"><style>
-@font-face{font-family:F;src:url(../static/fonts/Fraunces-SemiBold.woff2)}
-@font-face{font-family:J;font-weight:700;src:url(../static/fonts/PlusJakartaSans-Bold.woff2)}
-@font-face{font-family:J;font-weight:600;src:url(../static/fonts/PlusJakartaSans-SemiBold.woff2)}
-@font-face{font-family:W;src:url(../static/fonts/InstrumentSerif-Regular.woff2)}
+@font-face{font-family:A;src:url(../static/fonts/AnekLatin.woff2);font-weight:400 800;font-stretch:75% 100%}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;overflow:hidden;font:600 24px/1.25 J;color:#181410}
+body{width:1200px;overflow:hidden;font:600 24px/1.25 A;color:#06292f}
 .card{position:relative;width:1200px;height:630px;overflow:hidden;display:none}
 .wide .card{height:600px}
 .phone,.phone .card{width:720px}.phone #cheapest-grocery-app-bengaluru{height:512px}.phone #compare-grocery-prices-different-pack-sizes{height:500px}
-h1{position:absolute;left:56px;top:44px;font:600 80px/.98 F;letter-spacing:-.035em}
-.mark{position:absolute;right:56px;top:46px;font:400 44px/1 W;letter-spacing:-.02em}
+h1{position:absolute;left:56px;top:48px;font:760 104px/.88 A;font-stretch:75%;letter-spacing:-.02em}
+.mark{position:absolute;right:56px;top:50px;font:760 40px/1 A;font-stretch:84%;letter-spacing:-.02em}
 .row{position:absolute;left:40px;right:40px;bottom:168px;display:flex;justify-content:space-around;align-items:flex-end}
 .row>*{flex:1;display:flex;justify-content:center;align-items:flex-end}
-.edge{position:absolute;left:0;right:0;bottom:0;height:172px;background:linear-gradient(#4a3a2a 0 9px,#241c14 9px)}
+.edge{position:absolute;left:0;right:0;bottom:0;height:172px;background:linear-gradient(#00707c 0 9px,#00505b 9px)}
 .tags{position:absolute;left:40px;right:40px;bottom:24px;height:122px;display:flex;justify-content:space-around}
 .tags>div{flex:1;display:flex;justify-content:center}
-.tag{width:224px;height:122px;padding:13px 20px;background:#fffaf3;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between}
-.tag b{font:700 25px/1 J}.tag i{font:600 66px/.95 F;letter-spacing:-.04em;font-style:normal}
-.tag i small{font:700 23px J;letter-spacing:-.01em;margin-left:9px}
+.tag{width:224px;height:122px;padding:13px 20px;background:#fff;border-radius:7px;display:flex;flex-direction:column;justify-content:space-between}
+.tag b{font:680 27px/1 A;font-stretch:88%}.tag i{font:760 76px/.8 A;font-stretch:75%;letter-spacing:-.015em;font-style:normal}
+.tag i small{font:600 25px A;font-stretch:88%;letter-spacing:0;margin-left:9px}
 .packs .tag{width:290px}
-.tag.low{background:#ff9a3d;height:150px;margin-top:-28px}
-.tag.low b:first-child{align-self:flex-start;background:#181410;color:#fffaf3;padding:5px 10px 6px;font-size:20px;border-radius:2px}
+.tag.low{background:#ffcb2e;height:150px;margin-top:-28px}
+.tag.low b:first-child{align-self:flex-start;background:#06292f;color:#fff;padding:7px 10px 4px;font-size:21px;border-radius:4px}
+.lanes{position:absolute;left:56px;right:56px;top:310px}.lanes div{display:flex;align-items:center;height:58px}.lanes b{width:220px;font:650 38px/1 A;font-stretch:84%}
+.lanes span{height:16px;background:#ff6b3d}.lanes i{padding:8px 16px 2px;border-radius:7px;background:#fff;color:#06292f;font:760 44px/.9 A;font-stretch:78%;font-style:normal}.lanes i.low{background:#ffcb2e}
 svg{display:block;overflow:visible}
-.note{position:absolute;right:56px;top:112px;text-align:right;font:600 23px/1.35 J}
+.note{position:absolute;right:56px;top:112px;text-align:right;font:560 26px/1.25 A}
 .wide h1,.wide .mark,.wide .note,.phone h1,.phone .mark,.phone .note{display:none}
 .phone .row,.phone .tags{left:12px;right:12px}
 .phone .tag{width:164px;padding:12px 13px}.phone .tag i{font-size:58px}
@@ -39,27 +38,28 @@ svg{display:block;overflow:visible}
   <rect x="49" y="2" width="52" height="38" rx="5" fill="#0e3a5c"/><path d="M58 8v26M66 8v26M75 8v26M84 8v26M92 8v26" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
   <rect x="16" y="138" width="118" height="112" fill="#fff6e4"/>
   <circle cx="75" cy="184" r="33" fill="#6b3f1f"/><circle cx="75" cy="184" r="26" fill="#fff"/><ellipse cx="75" cy="186" rx="16" ry="15" fill="#e6d9c2"/>
-  <text x="75" y="240" text-anchor="middle" font-family="J" font-weight="700" font-size="17" fill="#14507d">1 litre</text>
+  <text x="75" y="240" text-anchor="middle" font-family="A" font-weight="700" font-size="17" fill="#14507d">1 litre</text>
   <path d="M55 40h40v10c0 24 39 26 39 66v156q0 24-24 24H40q-24 0-24-24V116c0-40 39-42 39-66z" fill="url(#sh)"/></symbol>
  <symbol id="leaf" viewBox="0 0 100 70"><path d="M50 68C46 40 30 18 6 10c-2 30 14 54 44 58z" fill="#3f8a5d"/><path d="M50 68c4-32 20-54 44-62 2 32-14 56-44 62z" fill="#66b07f"/><path d="M50 68C40 46 28 30 14 20M50 68c8-22 20-40 36-52" stroke="#fff6e4" stroke-width="2.5" fill="none" opacity=".8"/></symbol>
 </defs></svg>
 
-<div class="card" id="cheapest-grocery-app-bengaluru" style="background:#e9791c">
+<div class="card" id="cheapest-grocery-app-bengaluru" style="background:#ff6b3d">
  <h1>Which grocery app is<br>cheapest in Bengaluru?</h1><div class="mark">ShopSwiftly</div><div class="note">Coconut oil, 1 litre,<br>29 December</div>
  <div class="row oils"></div><div class="edge"></div>
- <div class="tags"><div><div class="tag low" style="background:#ffc247"><b>Lowest</b><b>JioMart</b><i>₹431</i></div></div><div><div class="tag"><b>DMart</b><i>₹435</i></div></div><div><div class="tag"><b>BigBasket</b><i>₹449</i></div></div><div><div class="tag"><b>Flipkart</b><i>₹540</i></div></div></div>
+ <div class="tags"><div><div class="tag low"><b>Lowest</b><b>JioMart</b><i>₹431</i></div></div><div><div class="tag"><b>DMart</b><i>₹435</i></div></div><div><div class="tag"><b>BigBasket</b><i>₹449</i></div></div><div><div class="tag"><b>Flipkart</b><i>₹540</i></div></div></div>
 </div>
 
-<div class="card packs" id="compare-grocery-prices-different-pack-sizes" style="background:#f0d9ae">
+<div class="card packs" id="compare-grocery-prices-different-pack-sizes" style="background:#cfe3e5">
  <h1>Is the bigger pack<br>really cheaper?</h1><div class="mark">ShopSwiftly</div><div class="note">Example prices</div>
  <div class="row teas"></div><div class="edge"></div>
  <div class="tags"><div><div class="tag"><b>₹60 a pack</b><i>₹60<small>per 100 g</small></i></div></div><div><div class="tag low"><b>Best value</b><b>₹140 a pack</b><i>₹56<small>per 100 g</small></i></div></div><div><div class="tag"><b>₹290 a pack</b><i>₹58<small>per 100 g</small></i></div></div></div>
 </div>
 
-<div class="card" id="home" style="background:#1d4a3a;color:#fff6e4">
- <h1>Every store’s price.<br>One search.</h1><div class="mark">ShopSwiftly</div>
- <div class="row mix"></div><div class="edge"></div>
- <div class="tags names"></div>
+<div class="card" id="home" style="background:#00505b;color:#fff">
+ <h1 style="font-size:132px;top:52px">Compare grocery<br>prices in one search</h1>
+ <div class="lanes"><div><b>JioMart</b><span style="width:0px"></span><i class="low">₹431</i></div><div><b>DMart</b><span style="width:21px"></span><i>₹435</i></div><div><b>BigBasket</b><span style="width:92px"></span><i>₹449</i></div><div><b>Flipkart</b><span style="width:560px"></span><i>₹540</i></div></div>
+ <div class="mark" style="top:auto;right:56px;bottom:44px;font-size:46px">ShopSwiftly</div>
+ <div class="note" style="top:auto;left:56px;right:auto;bottom:44px;text-align:left">Coconut oil, 1 litre, Bengaluru, 29 December</div>
 </div>
 <script>
 const q=new URLSearchParams(location.search),id=q.get("id"),v=q.get("v"),art=v!=="share"; document.body.className=v; document.getElementById(id).style.display="block";
@@ -67,14 +67,6 @@ const oil=(h)=>`<div><svg width="${h/2}" height="${h}"><use href="#oil"/></svg><
 const box=(w,h,d,g,c)=>{const s=d*.55;return `<div><svg width="${w+d}" height="${h+s}" viewBox="0 0 ${w+d} ${h+s}"><ellipse cx="${(w+d)/2}" cy="${h+s}" rx="${(w+d)/2+4}" ry="6" fill="#000" opacity=".2"/>
  <path d="M0 ${s}L${d} 0H${w+d}L${w} ${s}z" fill="#3c8561"/><path d="M${w} ${s}L${w+d} 0V${h}L${w} ${h+s}z" fill="#163f2d"/><rect y="${s}" width="${w}" height="${h}" fill="#24634a"/>
  <rect x="${w*.1}" y="${s+h*.13}" width="${w*.8}" height="${h*.74}" rx="4" fill="#fff6e4"/><use href="#leaf" x="${w*.28}" y="${s+h*.17}" width="${w*.44}" height="${h*.3}"/>
- <text x="${w/2}" y="${s+h*.63}" text-anchor="middle" font-family="F" font-weight="600" font-size="${h*.17}" fill="#24634a">Tea</text><text x="${w/2}" y="${s+h*.79}" text-anchor="middle" font-family="J" font-weight="700" font-size="${Math.max(18,h*.105)}" fill="#181410">${g}</text></svg></div>`};
+ <text x="${w/2}" y="${s+h*.63}" text-anchor="middle" font-family="A" style="font-stretch:78%" font-weight="600" font-size="${h*.17}" fill="#24634a">Tea</text><text x="${w/2}" y="${s+h*.79}" text-anchor="middle" font-family="A" font-weight="700" font-size="${Math.max(18,h*.105)}" fill="#181410">${g}</text></svg></div>`};
 const k={share:1,wide:1.5,phone:1.02}[v]; document.querySelector(".teas").innerHTML=box(112*k,122*k,26*k,"100 g")+box(146*k,168*k,32*k,"250 g")+box(184*k,212*k,38*k,"500 g");
-const S=(w,h,b)=>`<div><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h-1}" rx="${w/2}" ry="6" fill="#000" opacity=".28"/>${b}</svg></div>`;
-const milk=S(132,172,`<path d="M8 10Q66 20 124 10L128 164Q66 178 4 164z" fill="#fdfbf6"/><path d="M6 78Q66 92 126 78L128 164Q66 178 4 164z" fill="#2f7fc1"/><path d="M8 10Q66 20 124 10l.5 12Q66 32 7.500 22z" fill="#d9e6ef"/><path d="M66 94c14 20 20 28 20 38a20 20 0 0 1-40 0c0-10 6-18 20-38z" fill="#fff"/><text x="66" y="64" text-anchor="middle" font-family="F" font-size="31" fill="#1f5f96">Milk</text>`);
-const atta=S(160,216,`<path d="M10 22L18 6H142L150 22V206Q80 218 10 206z" fill="#c58a4b"/><path d="M10 22H150V38H10z" fill="#a66f35"/><rect x="26" y="66" width="108" height="112" rx="4" fill="#fff6e4"/><g fill="#d99a2b"><ellipse cx="80" cy="84" rx="6" ry="11"/><ellipse cx="67" cy="98" rx="6" ry="11" transform="rotate(-32 67 98)"/><ellipse cx="93" cy="98" rx="6" ry="11" transform="rotate(32 93 98)"/><ellipse cx="67" cy="116" rx="6" ry="11" transform="rotate(-32 67 116)"/><ellipse cx="93" cy="116" rx="6" ry="11" transform="rotate(32 93 116)"/><path d="M78.500 92h3v44h-3z"/></g><text x="80" y="167" text-anchor="middle" font-family="F" font-size="30" fill="#7a4d1e">Atta</text>`);
-const egg=(x,y)=>`<path d="M${x} ${y}c12 0 21 18 21 32a21 20 0 0 1-42 0c0-14 9-32 21-32z" fill="#f4dcc0"/><path d="M${x-10} ${y+18}q3-9 9-11" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`;
-const eggs=S(216,104,`<path d="M4 50H212L206 98H10z" fill="#5d7076"/>`+[30,69,108,147,186].map(x=>egg(x,6)).join("")+`<path d="M0 44q15 14 30 0t39 0 39 0 39 0 39 0 30 0L206 98H10z" fill="#8fa3a8"/><path d="M4 66H212L206 98H10z" fill="#74888e"/>`);
-const sun=`<div><svg width="112" height="224" viewBox="0 0 150 300"><ellipse cx="75" cy="297" rx="66" ry="6" fill="#000" opacity=".28"/><path d="M55 40h40v10c0 24 39 26 39 66v156q0 24-24 24H40q-24 0-24-24V116c0-40 39-42 39-66z" fill="#f2b32c"/><rect x="49" y="2" width="52" height="38" rx="5" fill="#d8471f"/><rect x="16" y="138" width="118" height="112" fill="#fff6e4"/><g transform="translate(75 180)">${[...Array(12)].map((_,i)=>`<ellipse cy="-25" rx="7" ry="13" fill="#f2b32c" transform="rotate(${i*30})"/>`).join("")}<circle r="16" fill="#6b3f1f"/></g><text x="75" y="242" text-anchor="middle" font-family="J" font-weight="700" font-size="18" fill="#8a4b10">Oil</text><path d="M55 40h40v10c0 24 39 26 39 66v156q0 24-24 24H40q-24 0-24-24V116c0-40 39-42 39-66z" fill="url(#sh)"/></svg></div>`;
-document.querySelector(".mix").innerHTML=milk+atta+eggs+sun;
-document.querySelector(".names").innerHTML=[["In India","Blinkit, Zepto","and 6 more"],["Your area","Prices for","your address"],["Free app","Compare with","no account"],["In the UAE","Carrefour, noon","and Amazon.ae"]].map(([a,b,c],i)=>`<div><div class="tag" style="width:250px;color:#181410${i===0||i===3?";background:#ff9a3d":""}"><b style="font-size:22px">${a}</b><span style="font:600 27px/1.12 F;letter-spacing:-.01em">${b}<br>${c}</span></div></div>`).join("");
 </script>

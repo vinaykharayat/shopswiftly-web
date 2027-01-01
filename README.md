@@ -1,6 +1,6 @@
 # shopswiftly.in
 
-The ShopSwiftly website: plain HTML and CSS plus Google Analytics, made from the files here. The app itself is a separate project.
+The ShopSwiftly website: plain HTML and CSS, one small script on the home page and Google Analytics, made from the files here. The app itself is a separate project.
 
 ## See it on your PC
 
@@ -44,7 +44,9 @@ forwards to shopswiftly.in, except for the pages and files listed in `deploy/ngi
 
 ## Where things are
 
-- `src/home.html`: the home page text. `src/layout.html`: header, footer and the tags in every page's head. `src/styles.css`: the look.
+- `src/home.html`: the home page text. `src/layout.html`: header, footer and the tags in every page's head. `src/styles.css`: the look. Lemon always marks the best deal and tomato what the others charge on top, so use neither for decoration.
+- `src/prices.mjs`: the real prices on the home page, taken from the Bengaluru post. `src/home.js` lets a visitor change the item and tick the list.
+- `static/fonts/AnekLatin.woff2`: the one font, in all its weights and widths. It has the letters English needs and ₹. Another alphabet needs a new file, made from the full font at fonts.google.com/specimen/Anek+Latin.
 - `privacy_policy.txt`: the policy. It is published as `/privacy/` and, for the app, as `/privacy-policy.txt`. While it still has `[BLANKS TO FILL IN]`, the live site keeps the policy from before, `privacy_policy.live.txt`. Fill them in and run `npm run deploy` to publish the new one.
 - `app-ads.txt`, `static/ads.txt`: the AdMob and AdSense files.
 - `static/flutter_service_worker.js`: clears the old web app out of returning visitors' browsers. Keep it.

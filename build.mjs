@@ -1,4 +1,5 @@
-// Turns content/ and src/ into plain HTML and CSS in dist/. The only script a visitor gets is Google Analytics.
+// Turns content/ and src/ into plain HTML and CSS in dist/. A visitor gets two scripts: Google Analytics, and src/home.js on
+// the home page, which works the price board and the list. Both are already filled in here, so the page reads without it.
 //   npm run build            the live site: posts marked `draft: true` are left out
 //   npm run dev              local preview on http://localhost:4321, drafts included
 import { createHash } from "node:crypto";
@@ -6,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
+import { SCALE, basket, gaps, items } from "./src/prices.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -36,7 +38,7 @@ const webpSize = (path) => {
   if (at < 0) throw new Error(`${path}: make it with "npm run art"`);
   return `width="${b.readUInt16LE(at + 14) & 0x3fff}" height="${b.readUInt16LE(at + 16) & 0x3fff}"`;
 };
-const HOME_PICTURE = { src: "/og.png", alt: "Every store’s price. One search. Milk, atta, eggs and oil on a shop shelf." };
+const HOME_PICTURE = { src: "/og.png", alt: "Compare grocery prices in one search. One litre of coconut oil: JioMart ₹431, DMart ₹435, BigBasket ₹449, Flipkart ₹540." };
 
 /** Headings get ids, so a section can be linked to. */
 const markdown = (options = {}) =>
@@ -107,7 +109,8 @@ function page({ path, title, description, body, head = "", type = "website", noi
     .replaceAll("{{year}}", () => String(new Date().getUTCFullYear()))
     .replace("{{styles}}", () => createHash("sha256").update(read("src/styles.css")).digest("hex").slice(0, 8)) // browsers keep the file until this changes
     .replace("{{robots}}", () => (noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large">'))
-    .replace("{{nav}}", () => [nav("/#how", "How it works", "how"), nav("/#uae", "In the UAE", "uae"), nav("/blog/", "Blog", "blog")].join("\n        "))
+    .replace("{{nav}}", () => [nav("/#how", "How it works", "how"), nav("/#uae", "UAE", "uae"), nav("/blog/", "Blog", "blog")].join("\n        "))
+    .replace("{{getApp}}", () => (path === "/" ? "" : '<a class="button small" href="/#get">Get the app</a>')) // the home page opens with its own
     .replace("{{head}}", () => head)
     .replace("{{analytics}}", () => (track ? analytics : ""))
     .replace("{{body}}", () => body);
@@ -115,8 +118,51 @@ function page({ path, title, description, body, head = "", type = "website", noi
 
 const fill = (html) => html.replaceAll("{{play}}", SITE.play + SITE.playFrom).replaceAll("{{appStore}}", SITE.appStore).replaceAll("{{email}}", SITE.email);
 
+// The home page's figures, drawn from src/prices.mjs. src/home.js redraws the first and the last when a visitor changes them.
+const STORES = [...new Set(items.flatMap((i) => Object.keys(i.prices)))];
+function boardHtml() {
+  const [first] = items, by = (s) => first.prices[s] ?? Infinity;
+  const rows = [...STORES].sort((a, b) => by(a) - by(b) || a.localeCompare(b)).map((store) => {
+    const price = first.prices[store], more = price - first.low;
+    return `<li data-store="${store}"${price ? `${more ? "" : ' class="low"'} style="--x:${more / SCALE}"` : " hidden"}><span>${store}</span> <span class="track"><i></i><span class="tag"><b>₹${price ?? ""}</b> <small>${more ? `₹${more} more` : "lowest"}</small></span></span></li>`;
+  }).join("\n      ");
+  return `<section class="board" aria-labelledby="board-h">
+  <div class="wrap">
+    <h2 id="board-h" aria-live="polite">Same <span class="say">${first.say}</span>, <span class="gap">₹${first.gap}</span> apart</h2>
+    <p class="which">${first.name}. Bengaluru, ${first.day}.</p>
+    <div class="pick" role="group" aria-label="Show another item">${items.map((i, n) => `<button type="button" aria-pressed="${n === 0}">${i.tab} <span>₹${i.gap}</span></button>`).join("")}</div>
+    <ol class="lanes">
+      ${rows}
+    </ol>
+    <p class="board-note"><span class="missing">Not seen in stock that day: ${first.missing.join(", ")}.</span> Prices are from the app, before delivery fees. They change daily and by area.</p>
+  </div>
+  <script type="application/json" id="prices-data">${JSON.stringify({ items, SCALE }).replace(/</g, "\\u003c")}</script>
+  <noscript><style>.pick{display:none}</style></noscript>
+</section>`;
+}
+const gapsHtml = () => `<ul class="gap-list">${gaps.map(([g, name, size]) => `<li style="--g:${g}"><b>₹${g}</b> <span>${name}, ${size}</span></li>`).join("")}</ul>`;
+function basketHtml() {
+  const sums = basket.stores.map((_, s) => basket.rows.map((r) => r[2][s]).filter((p) => p !== null)), n = basket.rows.length;
+  const win = basket.stores.findIndex((_, s) => sums[s].length === n), low = (s) => (s === win ? ' class="low"' : "");
+  const sum = (s) => sums[s].reduce((a, b) => a + b, 0);
+  return `<div class="list">
+    <p class="answer" aria-live="polite">${basket.stores[win]} has all ${n} for ₹${sum(win)}.</p>
+    <table>
+      <thead><tr><th scope="col">Milk</th>${basket.stores.map((name, s) => `<th scope="col" data-store="${name}" data-s="${s}"${low(s)}>${name}</th>`).join("")}</tr></thead>
+      <tbody>${basket.rows.map(([name, size, prices]) => `
+        <tr><th scope="row"><label><input type="checkbox" checked autocomplete="off"> <span>${name} <small>${size}</small></span></label></th>${prices.map((p, s) => `<td data-s="${s}"${p === null ? "" : ` data-p="${p}"`}${low(s)}>${p === null ? '<span class="none">no match</span>' : `₹${p}`}</td>`).join("")}</tr>`).join("")}</tbody>
+      <tfoot><tr><th scope="row">Total</th>${sums.map((have, s) => `<td data-s="${s}"${low(s)}><b>₹${sum(s)}</b> <small>${have.length === n ? `all ${n}` : `${have.length} of ${n}`}</small></td>`).join("")}</tr></tfoot>
+    </table>
+    <p class="fine">Bengaluru, end of December 2026. Each store adds its own delivery and handling fees at checkout, so look at those before you split an order in two.</p>
+  </div>`;
+}
+
+/** The post's own picture beside its name. The list right after an article goes without. */
+const thumb = (p) => (p.image ? `<a class="post-thumb" href="${p.path}" tabindex="-1" aria-hidden="true"><img src="${picture(`${p.image}.webp`)}" ${webpSize(`${p.image}.webp`)} alt="" loading="lazy"></a>` : "");
+
 const postList = (posts, level) => `<ol class="post-list">${posts.map((p) => `
   <li>
+    ${thumb(p)}
     <p class="post-date"><time datetime="${p.date}">${longDate(p.date)}</time>${p.draft ? ' <b class="draft">Draft, not on the live site</b>' : ""}</p>
     <h${level}><a href="${p.path}">${esc(p.title)}</a></h${level}>
     <p>${esc(p.description)}</p>
@@ -153,7 +199,9 @@ export function build({ drafts = false, into = "dist" } = {}) {
     path: "/",
     title: "ShopSwiftly: compare grocery prices in India and the UAE",
     description: "See every store’s grocery price in one search: Blinkit, Zepto, Instamart, BigBasket and more in India, and Carrefour, noon and Amazon.ae in the UAE.",
-    body: fill(read("src/home.html")).replace("{{posts}}", () => posts.length
+    body: fill(read("src/home.html")).replace(/src="(\/img\/[^"?]+)"/g, (_, path) => `src="${picture(path)}"`)
+      .replace("{{board}}", boardHtml).replace("{{gaps}}", gapsHtml).replace("{{basket}}", basketHtml)
+      .replace("{{script}}", () => read("src/home.js")).replace("{{posts}}", () => posts.length
       ? `<section class="latest wrap" aria-labelledby="latest-h"><h2 id="latest-h">From the blog</h2>${postList(posts.slice(0, 3), 3)}</section>` : ""),
     head: jsonLd({
       "@context": "https://schema.org",
@@ -167,7 +215,7 @@ export function build({ drafts = false, into = "dist" } = {}) {
     path: "/blog/", current: "blog",
     title: "Grocery price guides | ShopSwiftly blog",
     description: "Plain guides to paying less for groceries in India and the UAE: pack sizes, delivery fees, and how prices differ between stores.",
-    body: `<div class="wrap blog-index"><h1>Pay less for the same shopping.</h1>${posts.length ? postList(posts, 2) : "<p>The first guides are being written. Until then, the app does the comparing for you.</p>"}</div>`,
+    body: `<div class="wrap blog-index"><h1>Pay less for the same shopping</h1>${posts.length ? postList(posts, 2) : "<p>The first guides are being written. Until then, the app does the comparing for you.</p>"}</div>`,
   }));
 
   const md = markdown();
@@ -219,7 +267,7 @@ export function build({ drafts = false, into = "dist" } = {}) {
 
   out("404.html", page({
     path: "/404.html", noindex: true, title: "Page not found | ShopSwiftly", description: "This page does not exist.",
-    body: `<div class="wrap plain"><h1>This shelf is empty.</h1><p>The page you asked for isn’t here. It may have moved, or the address may have a typo.</p><p><a class="button" href="/">Go to the home page</a> <a href="/blog/">Read the blog</a></p></div>`,
+    body: `<div class="wrap plain"><h1>This page isn’t here</h1><p>It may have moved, or the address may have a typo.</p><p><a class="button" href="/">Go to the home page</a> <a href="/blog/">Read the blog</a></p></div>`,
   }));
 
   // Where the payment page sends people back to. The app reads the address and closes the page itself. Anyone who does
@@ -228,7 +276,7 @@ export function build({ drafts = false, into = "dist" } = {}) {
   for (const path of ["giftcard/success", "giftcard/failed", "recharge/success", "recharge/failed"]) {
     out(`${path}/index.html`, page({
       path: `/${path}/`, noindex: true, track: false, title: "Back to ShopSwiftly", description: "Return to the ShopSwiftly app to see your order.",
-      body: `<div class="wrap plain"><h1>Go back to ShopSwiftly.</h1><p>Your order and its current status are in the app, under your orders. If something looks wrong there, write to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>`,
+      body: `<div class="wrap plain"><h1>Go back to the ShopSwiftly app</h1><p>Your order and its current status are in the app, under your orders. If something looks wrong there, write to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>`,
     }));
   }
 
