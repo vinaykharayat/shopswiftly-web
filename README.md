@@ -32,8 +32,6 @@ Posts marked as drafts are left out. The last five versions stay on the server, 
 
 ## The first time: taking shopswiftly.in over from the web app
 
-Fill in the `[BLANKS]` in `privacy_policy.txt`, then:
-
 ```
 node deploy/switch.mjs check     (looks only)
 node deploy/switch.mjs go        (switches, tests 28 things, and switches back by itself if one fails)
@@ -46,9 +44,9 @@ forwards to shopswiftly.in, except for the pages and files listed in `deploy/ngi
 ## Where things are
 
 - `src/home.html`: the home page text. `src/layout.html`: header, footer and the tags in every page's head. `src/styles.css`: the look.
-- `privacy_policy.txt`: the policy. It is published as `/privacy/` and, for the app, as `/privacy-policy.txt`.
+- `privacy_policy.txt`: the policy. It is published as `/privacy/` and, for the app, as `/privacy-policy.txt`. While it still has `[BLANKS TO FILL IN]`, the live site keeps the policy from before, `privacy_policy.live.txt`. Fill them in and run `npm run deploy` to publish the new one.
 - `app-ads.txt`, `static/ads.txt`: the AdMob and AdSense files.
 - `static/flutter_service_worker.js`: clears the old web app out of returning visitors' browsers. Keep it.
 - Google Analytics is in `build.mjs`. It runs on shopswiftly.in only, so your own visits at localhost are never counted. What it does is described in the privacy policy: change both together.
 - `deploy/`: the server's settings and the two scripts above.
-- `npm run build` writes the live site to `dist/`. It stops if the privacy policy still has `[BLANKS TO FILL IN]`.
+- `npm run build` writes the live site to `dist/`.

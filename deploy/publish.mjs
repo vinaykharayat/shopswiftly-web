@@ -33,7 +33,7 @@ export function pack(folder, names = ["."]) {
 const POINT = (to) => `ln -sfn "${to}" www/next && mv -T www/next www/current`;
 
 export function publish() {
-  const { posts } = build(); // stops here if the privacy policy still has blanks
+  const { posts } = build();
   const dist = join(HERE, "..", "dist");
   const files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length;
   const id = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15);

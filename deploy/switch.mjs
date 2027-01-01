@@ -28,7 +28,7 @@ const MUST = [
   page(`${NEW}/privacy/`, "SoarTech"), page(`${NEW}/sitemap.xml`, "<urlset"), page(`${NEW}/robots.txt`, "Sitemap:"),
   [`${NEW}/nothing-here`, (r) => r.status === 404 && r.body.includes("This shelf is empty.")],
   moved(`${NEW}/privacy`, "/privacy/"),
-  ...[NEW, OLD].flatMap((d) => [page(`${d}/privacy-policy.txt`, "SoarTech"), page(`${d}/ads.txt`, "google.com"), page(`${d}/app-ads.txt`, "google.com"),
+  ...[NEW, OLD].flatMap((d) => [page(`${d}/privacy-policy.txt`, "Last updated:"), page(`${d}/ads.txt`, "google.com"), page(`${d}/app-ads.txt`, "google.com"),
     ...["giftcard/success", "giftcard/failed", "recharge/success", "recharge/failed"].map((p) => page(`${d}/${p}?order=test`, PAID))]),
   moved(`${OLD}/`, `${NEW}/`), moved(`${OLD}/blog/?a=1`, `${NEW}/blog/?a=1`),
   moved("http://shopswiftly.in/", `${NEW}/`), moved("http://app.shopswiftly.in/", "https://app.shopswiftly.in/"),
@@ -52,7 +52,7 @@ echo "Server ready. Website folder: $(test -d shopswiftly-website && echo there 
 
 async function go() {
   console.log(server(SETUP));
-  build(); // an unfinished policy stops everything before the server is touched
+  build(); // a mistake in the files stops everything before the server is touched
   server("mkdir -p ~/shopswiftly-website/www/releases && tar -xzf - -C ~/shopswiftly-website", pack(HERE, ["docker-compose.yml", "nginx"]));
   publish();
   // Still private: nobody is sent here until the route is added.

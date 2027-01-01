@@ -110,6 +110,7 @@ function policyHtml(text) {
   const md = markdown({ tokenizer: { code: () => undefined, url: () => undefined } });
   // Lines indented by eight or more are address-style lines, one fact each.
   return md.parse(text
+    .replace(/\]\((\S+)\n(\S+)\)/g, "]($1$2)") // a link whose address runs over two lines
     .replace(/^(\S.*)\n~{3,}$/gm, "### $1\n")
     .replace(/^(\S.*)\n\*{5,}$/gm, "#### $1\n")
     .replace(/^( {8,}\S.*)\n(?= {8,}\S)/gm, "$1  \n"));
@@ -177,9 +178,11 @@ export function build({ drafts = false, into = "dist" } = {}) {
   }
 
   // The app opens /privacy-policy.txt, so the text file keeps its address and /privacy/ is the readable version.
-  const policy = read("privacy_policy.txt");
-  const blanks = policy.match(/\[[A-Z][A-Z /-]+\]/g);
-  if (blanks && !drafts) throw new Error(`privacy_policy.txt still has blanks to fill in: ${blanks.join(", ")}`);
+  // While the new policy still has [BLANKS], the live site keeps the one from before, privacy_policy.live.txt.
+  const next = read("privacy_policy.txt");
+  const waiting = /\[[A-Z][A-Z /-]+\]/.test(next);
+  const policy = waiting && !drafts ? read("privacy_policy.live.txt") : next;
+  if (waiting && !drafts) console.log("Privacy policy: the one from before. privacy_policy.txt still has blanks to fill in.");
   out("privacy-policy.txt", policy);
   out("app-ads.txt", read("app-ads.txt"));
   out("privacy/index.html", page({
