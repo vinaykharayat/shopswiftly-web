@@ -1,0 +1,19 @@
+# Lives in ~/shopswiftly-website on the server. Traefik (in ~/shopswiftly-frontend) sends the visitors here.
+name: shopswiftly-website
+services:
+  website:
+    image: nginx:1.30-alpine
+    container_name: shopswiftly-website
+    restart: always
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - ./www:/srv/www:ro
+    networks:
+      - shopswiftly-frontend_default
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  shopswiftly-frontend_default:
+    external: true

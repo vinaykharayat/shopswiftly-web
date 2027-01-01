@@ -1,7 +1,7 @@
 Privacy Policy
 ==============
 
-Last updated: August 23, 2026
+Last updated: [DATE THIS VERSION GOES LIVE]
 
 This Privacy Policy describes how SoarTech, a sole proprietorship registered
 in Uttarakhand, India (Udyam Registration Number UDYAM-UK-09-0010880), which
@@ -11,8 +11,10 @@ website and related services (together, the "Service"), and explains Your
 rights and how the law protects You.
 
 We act as the "Data Fiduciary" under India's Digital Personal Data Protection
-Act, 2023 for the personal data described here. Our full identity and address
-are set out under "Definitions" below and under "Grievance Redressal".
+Act, 2023, and as the "Controller" under the United Arab Emirates' Federal
+Decree-Law No. 45 of 2021 on the Protection of Personal Data, for the personal
+data described here. Our full identity and address are set out under
+"Definitions" below and under "Grievance Redressal".
 
 By using the Service, You agree to the collection and use of information in
 accordance with this Privacy Policy.
@@ -21,17 +23,22 @@ accordance with this Privacy Policy.
 Where the Service is Available
 ------------------------------
 
-The Service is offered to, and intended only for, users located in India. Our
-price comparison covers Indian marketplaces, prices are shown in Indian
-Rupees, and mobile recharge is available only for Indian mobile networks. We
-do not offer or market the Service to users in any other country.
+The Service is offered to, and intended only for, users located in India and
+the United Arab Emirates ("UAE"). In India We compare Indian Marketplaces and
+pharmacies, with prices in Indian Rupees. In the UAE We compare UAE
+Marketplaces, with prices in UAE dirhams, and the rates of money transfer
+companies. Mobile recharge is available only for Indian and UAE mobile
+networks. Some features are offered in only one of the two countries. We do
+not offer or market the Service to users in any other country.
 
 This Privacy Policy, and Your use of the Service, are governed by the laws of
-India, and the courts at Pithoragarh, Uttarakhand shall have jurisdiction. If
-You choose to access the Service from outside India, You do so on Your own
-initiative and are responsible for complying with local law; We do not
-undertake that the Service or this Policy satisfies the data protection law of
-any country other than India.
+India, and the courts at Pithoragarh, Uttarakhand shall have jurisdiction.
+This does not take away any right that the law of the country You live in
+gives You and does not allow to be waived, including Your rights under UAE
+data protection law if You are in the UAE. If You choose to access the Service
+from outside India and the UAE, You do so on Your own initiative and are
+responsible for complying with local law; We do not undertake that the Service
+or this Policy satisfies the data protection law of any other country.
 
 
 At a Glance
@@ -41,19 +48,21 @@ A short, non-binding summary. The detailed sections below govern.
 
   * What ShopSwiftly does: We search multiple marketplaces and pharmacies at
     once and show You a price comparison. We also sell gift cards and mobile
-    recharges, paid for with cryptocurrency.
+    recharges, paid for with cryptocurrency. In the UAE We also compare what
+    money transfer companies charge; We never handle the money.
 
   * You can use price comparison without an account. An account (email) is
-    only required for gift cards, mobile recharge, order history and price
-    alerts.
+    only required for gift cards, mobile recharge, order history, watchlists
+    and price alerts.
 
-  * We collect: Your search terms, the product links You open, approximate
-    location (to get local prices), device and usage data, and — if You create
-    an account — Your email, name, and the phone numbers You recharge.
+  * We collect: Your search terms, the product links You open, Your location
+    (to get local prices), device and usage data, crash reports, and — if You
+    create an account — Your email, name, watchlists and the phone numbers You
+    recharge.
 
-  * We show ads (Google AdMob in the app, Google AdSense on the web) and use
-    Google Analytics for Firebase to understand how the app is used. A paid
-    subscription removes ads.
+  * We show ads in the app (Google AdMob) and in the web app (Google AdSense),
+    and use Google Analytics to understand how the app, the web app and Our
+    website are used. A paid subscription removes ads.
 
   * We do not sell Your personal data, and We do not hold Your crypto funds,
     private keys or card details.
@@ -94,7 +103,8 @@ For the purposes of this Privacy Policy:
     "Affiliate Links and Commissions".)
 
   * Application refers to ShopSwiftly, the software program provided by the
-    Company for Android, iOS, Web, Windows, macOS and Linux.
+    Company for Android, iOS, Web, Windows, macOS and Linux. The version that
+    runs in a web browser is called the "Web App" in this Privacy Policy.
 
   * Company (referred to as either "the Company", "We", "Us" or "Our" in this
     Agreement) refers to SoarTech, a sole proprietorship of Vinay Singh
@@ -127,13 +137,15 @@ For the purposes of this Privacy Policy:
   * Marketplace means a third-party online store, quick-commerce service or
     pharmacy whose publicly listed prices We compare — for example Blinkit,
     Swiggy Instamart, Zepto, BigBasket, Amazon, Flipkart, JioMart, DMart,
-    Pharmeasy, Netmeds and Tata 1mg. Marketplaces are not owned by or
-    affiliated with Us.
+    Pharmeasy, Netmeds and Tata 1mg in India, and Carrefour, noon and
+    Amazon.ae in the UAE. Marketplaces are not owned by or affiliated with Us.
 
   * Personal Data is any information that relates to an identified or
     identifiable individual.
 
-  * Service refers to the Application and Our website.
+  * Service refers to the Application and Our website. Our website means the
+    information pages and blog at shopswiftly.in and shop-swiftly.in; it does
+    not include the Web App.
 
   * Service Provider means any natural or legal person who processes the data
     on behalf of the Company. It refers to third-party companies or
@@ -149,7 +161,8 @@ For the purposes of this Privacy Policy:
   * You means the individual accessing or using the Service, or the company,
     or other legal entity on behalf of which such individual is accessing or
     using the Service, as applicable. Under the Digital Personal Data
-    Protection Act, 2023 You are the "Data Principal".
+    Protection Act, 2023 You are the "Data Principal", and under UAE Federal
+    Decree-Law No. 45 of 2021 You are the "Data Subject".
 
 
 Collecting and Using Your Personal Data
@@ -167,8 +180,8 @@ Personally identifiable information may include, but is not limited to:
 
   * Email address. Required to create an Account, to sign in with a one-time
     password (OTP), to deliver gift card codes and recharge confirmations, to
-    keep Your order history, to send price-alert notifications and to provide
-    support.
+    keep Your order history and watchlists, to send price-alert notifications
+    and to provide support.
 
   * First name and last name. Optional; used on orders and to address
     communications to You. If You sign in with Apple, Apple provides Your name
@@ -181,7 +194,7 @@ Personally identifiable information may include, but is not limited to:
 
   * Language and country preference associated with Your Account.
 
-  * Location information: latitude and longitude, PIN code, and a
+  * Location information: latitude and longitude, PIN code (India only), and a
     human-readable place name (see "Information Collected while Using the
     Application" below).
 
@@ -204,7 +217,39 @@ Search, Comparison and Click Activity
     visited stores" lists shown in the app, to detect abuse, and to reconcile
     affiliate commissions (see "Affiliate Links and Commissions").
 
+  * What the Marketplaces answered: for searches made in the app, the search
+    term, the products and prices each Marketplace returned, the app version
+    and, in India, Your PIN code. We use these records to recognise the same
+    product across Marketplaces and to build lists such as trending searches.
+    We store them without Your email address, device identifier or IP address.
+
   * Items You add to Your comparison cart or gift card cart.
+
+  * Watchlists You create: the name of each list and the products You save in
+    it. They are stored on Our servers with Your Account email address, so
+    they are there when You sign in on another device.
+
+Money Transfer Comparison (UAE)
+*******************************
+
+In the UAE, the Service compares what money transfer companies would deliver
+for the amount You want to send. We only show the comparison. We do not
+transfer, receive or hold the money, and We do not give financial advice.
+
+  * To get the rates, Your device asks each company directly: currently Tabby,
+    Careem Pay, botim (through PayBy) and Remitly, and Wise for a reference
+    exchange rate. Some of these requests contain the amount, the destination
+    country and the way the money is to be received. Each company also
+    receives Your IP address and device network information, as it would if
+    You visited its website. We do not send them Your name, email address or
+    phone number.
+
+  * These requests do not pass through Our servers. Our analytics records the
+    destination country, the way the money is to be received, a range for the
+    amount (never the figure itself) and which company's link You opened.
+
+  * If You choose a company, You continue on its own website or app, under its
+    own terms and privacy policy.
 
 Voice Input
 ***********
@@ -244,8 +289,8 @@ analytics services that rely on device identifiers, including:
   * A device identifier associated with any price alerts You create, so the
     right device is notified.
 
-  * Cookies and similar web storage on the web version (see "Cookies and Local
-    Storage").
+  * Cookies and similar web storage in the Web App and on Our website (see
+    "Cookies and Local Storage").
 
 Cryptocurrency and Financial Data
 *********************************
@@ -323,9 +368,9 @@ We may collect, with Your prior permission:
     during payment (see above).
 
 How We use Your location: Marketplace prices, availability and delivery
-eligibility in India are local. We use Your latitude and longitude, or Your
-PIN code, to determine the serviceable store for each Marketplace and to
-request prices for that store. To do this We:
+eligibility are local. We use Your latitude and longitude, or Your PIN code,
+to determine the serviceable store for each Marketplace and to request prices
+for that store. To do this We:
 
   * Send Your coordinates or PIN code to Google Maps Platform (Places and
     Geocoding APIs), through Our own server, to convert between coordinates,
@@ -336,7 +381,9 @@ request prices for that store. To do this We:
     search term, so it can return prices for Your area. For some Marketplaces
     this request is made by Our servers on Your behalf; for others it is made
     directly from Your device, in which case that Marketplace also receives
-    Your IP address and device network information.
+    Your IP address and device network information. Where We search a
+    Marketplace the way its own mobile app does, the request also states Your
+    device's make, model, operating system version and screen size.
 
   * Store Your latitude, longitude, PIN code, place name and the resolved
     store identifiers on Your device so You do not have to set Your location
@@ -348,7 +395,7 @@ request prices for that store. To do this We:
 
 You can enable or disable access to location, microphone, camera and
 notifications at any time through Your Device settings. If You decline
-location, You can still use the Service by entering a PIN code manually.
+location, You can still use the Service by choosing Your area manually.
 
 Data Stored Only on Your Device
 *******************************
@@ -356,8 +403,9 @@ Data Stored Only on Your Device
 Some information never leaves Your Device unless You act on it. This includes:
 Your Marketplace and pharmacy on/off preferences, Your recent searches (up to
 three), saved recharge numbers, Your chosen location, Your avatar style, Your
-remaining free-search count, Your sign-in session token, and a temporary cache
-of Marketplace search responses (kept for about one hour to make repeated
+last money transfer comparison choices, Your remaining free-search count, Your
+sign-in session token, and a temporary cache of Marketplace search responses
+(reused for about one hour, and cleared after about a day, to make repeated
 searches faster and to reduce load on Marketplaces). Uninstalling the app, or
 clearing the app's storage, removes this data.
 
@@ -371,7 +419,8 @@ advertising:
   * In the mobile and desktop apps, through Google AdMob (banner, interstitial
     and rewarded ads). Rewarded ads let You earn additional free searches.
 
-  * On our website, through Google AdSense.
+  * In the Web App, and on any page of Our website that shows ads, through
+    Google AdSense. Our information pages and blog do not show ads at present.
 
 Google acts as an independent advertising provider. Google and its advertising
 partners may collect and use Your Advertising Identifier, IP address, device
@@ -399,7 +448,7 @@ Your choices:
 We do not knowingly permit interest-based or behavioural advertising to be
 directed at children (see "Children's Privacy").
 
-Our website includes a script that detects whether an ad blocker is active and
+The Web App includes a script that detects whether an ad blocker is active and
 asks You to consider disabling it. This check runs in Your browser and is not
 used to identify You.
 
@@ -407,27 +456,50 @@ used to identify You.
 Analytics and Product Measurement
 ---------------------------------
 
-We use Google Analytics for Firebase and Firebase In-App Messaging to
-understand how the Service is used and to show relevant in-app messages.
-Automatic data collection for these services is enabled on mobile devices.
+We use Google Analytics for Firebase, Firebase Crashlytics and Firebase In-App
+Messaging to understand how the Application is used, to find and fix faults,
+and to show relevant in-app messages. Automatic data collection for these
+services is enabled on mobile devices.
 
 Events We log include: screens viewed; searches performed (including the
 search term and whether it was typed or dictated); comparisons and comparison
 tables viewed; product-grouping feedback; cart views and add-to-cart actions
-(including product and Marketplace names); product links opened; settings and
-FAQ views; gift card searches, views, cart additions, checkouts and successful
-purchases (including card names and item counts); mobile recharge screen
-views, carrier selections, packs viewed, checkouts started and successful
-recharges (including the amount and carrier); and notifications opened.
+(including product and Marketplace names); product links opened; watchlist
+use; money transfer comparisons, as described above; settings and FAQ views;
+gift card searches, views, cart additions, checkouts and successful purchases
+(including card names and item counts); mobile recharge screen views, carrier
+selections, packs viewed, checkouts started and successful recharges
+(including the amount and carrier); and notifications opened.
+
+For each Marketplace We search, We also log whether it answered, how many
+products it returned and how long it took, together with Your saved PIN code
+and Your location rounded to about one kilometre. This tells Us when a
+Marketplace stops working, and where.
 
 We also set coarse properties about Your installation: whether You are
 subscribed, a search-activity tier ("new", "active", "power"), Your platform,
-and whether You have ever used recharge or gift cards. These are used to group
+Your country (India or the UAE), which update of the app You are running, and
+whether You have ever used recharge or gift cards. These are used to group
 users for statistics and in-app messaging, not to make decisions about You
 individually.
 
+When the app crashes or meets an error, Crashlytics receives the technical
+details of the fault, the app version, and Your device's model, operating
+system version and condition at that moment (such as free memory), with an
+identifier for that installation of the app.
+
 We do not send Your email address, name, phone number or payment details to
-Firebase Analytics.
+Google Analytics, and We do not attach them to crash reports.
+
+Our website uses Google Analytics to count visits and to learn which pages are
+read, which links are followed, what kind of device and browser is used, and
+the country or city a visit comes from, which Google works out from the IP
+address. It uses cookies to do this (see "Cookies and Local Storage").
+Advertising cookies and personalised advertising are switched off there.
+Google's script still tells Google's advertising system that a visit began,
+using the number Google Analytics gave Your browser, without an advertising
+cookie and marked as not to be used for personalised ads. Google Analytics is
+not loaded on the pages You return to after a payment.
 
 
 Push Notifications
@@ -480,10 +552,16 @@ Where the law requires Us to identify a legal basis, We rely on:
 
   * Legitimate interests / legitimate uses — keeping the Service secure and
     available, preventing fraud and abuse, aggregate statistics such as
-    trending searches, and reconciling affiliate commissions.
+    trending searches, and reconciling affiliate commissions. We rely on this
+    only where the law that applies to You recognises it.
 
   * Legal obligation — retaining transaction records for tax, accounting,
     anti-money-laundering and law-enforcement purposes.
+
+If You are in the UAE, We do not rely on legitimate interests, because Federal
+Decree-Law No. 45 of 2021 does not list it as a basis. We rely on Your
+consent, on what is needed to perform a contract with You, on Our legal
+obligations, and on the other grounds that law allows.
 
 Withdrawing consent does not affect processing carried out before the
 withdrawal, and may mean some features stop working.
@@ -551,10 +629,14 @@ We may share Your personal information in the following situations:
     fulfil orders, to process payments, and to contact You. See "Service
     Providers We Use".
 
-  * With Marketplaces: Your search term and Your approximate location or store
+  * With Marketplaces: Your search term and Your location, PIN code or store
     identifier are sent to the Marketplaces You have enabled so they can
     return prices. When You open a product link, You are taken to that
     Marketplace's own site or app.
+
+  * With money transfer companies (UAE): when You compare money transfers,
+    Your device asks them for their rates directly (see "Money Transfer
+    Comparison (UAE)").
 
   * With payment and fulfilment providers: the information necessary to take
     payment and to issue Your gift card or recharge.
@@ -588,7 +670,7 @@ The categories and providers below reflect Our current arrangements and may
 change; We will update this list when it does.
 
   * Google LLC / Google India — Firebase (Cloud Messaging, In-App Messaging,
-    Installations), Google Analytics for Firebase, Google AdMob, Google
+    Crashlytics, Installations), Google Analytics, Google AdMob, Google
     AdSense, Google Maps Platform (Places and Geocoding), Google Sign-In,
     Android speech recognition, and Google Play Billing for subscriptions.
 
@@ -602,8 +684,9 @@ change; We will update this list when it does.
   * Zendit — gift card and mobile recharge fulfilment. Receives the offer
     selected and, for a recharge, the phone number and carrier.
 
-  * Mobile network operators in India (for example Airtel, Jio, Vi) — receive
-    the number being recharged, via Our fulfilment provider.
+  * Mobile network operators in India (for example Airtel, Jio, Vi) and the
+    UAE (e& and du) — receive the number being recharged, via Our fulfilment
+    provider.
 
   * Gift card brands and their distributors — receive the information needed
     to issue and support a card.
@@ -614,14 +697,18 @@ change; We will update this list when it does.
     addresses.
 
   * Hosting infrastructure — Our backend application, database and cache run
-    on servers We rent from a third-party hosting provider. Personal data is
-    held in Our own database on that infrastructure, not in a third-party
-    application.
+    on servers We rent in Europe from a third-party hosting provider. Personal
+    data is held in Our own database on that infrastructure, not in a
+    third-party application.
 
-  * Bright Data and ScrapingAnt — commercial proxy and web-data
-    infrastructure used by Our servers to fetch publicly listed Marketplace
-    prices reliably. These providers relay Our own server requests. They do
-    not receive Your email address, phone number or payment information.
+  * Cloudflare, Inc. — protects Our website and servers and carries the
+    traffic to them. Requests You make to them pass through its network, so it
+    handles Your IP address and the contents of the request.
+
+  * Decodo and ProxyOn — commercial proxy networks used by Our servers to
+    fetch publicly listed Marketplace prices reliably. These providers relay
+    Our own server requests. They do not receive Your email address, phone
+    number or payment information.
 
   * Shorebird — delivers over-the-air updates to the app's code. It receives
     Your app version, platform and patch status in order to determine whether
@@ -629,6 +716,11 @@ change; We will update this list when it does.
 
   * Amazon Associates and other affiliate and referral networks (see
     "Affiliate Links and Commissions").
+
+Money transfer companies (Tabby, Careem Pay, botim/PayBy, Remitly and Wise)
+are not Our Service Providers. Your device contacts them directly, and each
+handles what it receives under its own privacy policy (see "Money Transfer
+Comparison (UAE)").
 
 Each provider is permitted to use the data only to provide their service to
 Us, except where they act as an independent controller in their own right (as
@@ -647,7 +739,8 @@ laws), resolve disputes, and enforce our legal agreements and policies.
 
 Indicative retention periods:
 
-  * Marketplace price cache on Your device — about 1 hour.
+  * Marketplace price cache on Your device — reused for about 1 hour, cleared
+    after about a day.
 
   * Recent searches on Your device — the last 3 searches, until You clear
     them.
@@ -660,11 +753,17 @@ Indicative retention periods:
   * Price alerts and their price-check history — until the alert is triggered
     or expires (3 days by default), or You delete Your Account.
 
+  * Watchlists — until You delete the list or Your Account.
+
   * Carts — until checkout, or cleared as part of housekeeping.
 
   * Search and click logs used for aggregate statistics and affiliate
     reconciliation — retained in identifiable form (including IP address) only
     as long as needed for those purposes and for security investigations.
+
+  * Records of what the Marketplaces answered — kept for as long as they help
+    Us recognise products and measure prices. They are stored without Your
+    email address, device identifier or IP address.
 
   * Orders that expired without payment — hard-deleted 90 days after expiry.
 
@@ -680,8 +779,8 @@ The Company will also retain Usage Data for internal analysis purposes. Usage
 Data is generally retained for a shorter period of time, except when this data
 is used to strengthen the security or to improve the functionality of Our
 Service, or We are legally obligated to retain this data for longer time
-periods. Data held in Google Analytics for Firebase is retained according to
-the retention setting configured in that service.
+periods. Data held in Google Analytics and Firebase is retained according to
+the retention settings configured in those services.
 
 
 Transfer of Your Personal Data
@@ -696,11 +795,17 @@ than those from Your jurisdiction.
 
 In practice, Our Service Providers — including Google, Apple, Our payment
 gateways, Our fulfilment provider and Our hosting providers — operate
-infrastructure outside India, including in the United States, Europe and other
-Asia-Pacific regions. Transfers are made in accordance with the Digital
-Personal Data Protection Act, 2023, which permits transfer of personal data
-outside India except to countries restricted by the Central Government. We do
-not transfer personal data to any country subject to such a restriction.
+infrastructure outside India and the UAE, including in the United States,
+Europe and other Asia-Pacific regions. Our own servers are in Europe.
+Transfers from India are made in accordance with the Digital Personal Data
+Protection Act, 2023, which permits transfer of personal data outside India
+except to countries restricted by the Central Government. We do not transfer
+personal data to any country subject to such a restriction.
+
+If You are in the UAE, Your personal data is therefore transferred out of the
+UAE. We do this with Your consent, where it is needed to perform a contract
+with You or one made in Your interest, or on another ground that Federal
+Decree-Law No. 45 of 2021 allows.
 
 Your consent to this Privacy Policy followed by Your submission of such
 information represents Your agreement to that transfer.
@@ -746,7 +851,8 @@ right to:
     death or incapacity. Contact Us to record a nomination.
 
   * Complain to a regulator — if You are not satisfied with Our response, You
-    may complain to the Data Protection Board of India.
+    may complain to the Data Protection Board of India or, if You are in the
+    UAE, to the UAE authority named in the next section.
 
 To exercise any right, email grievance@shop-swiftly.in from the email address
 associated with Your Account. We will respond within the periods required by
@@ -760,6 +866,35 @@ impersonating anyone else or filing a false or frivolous grievance.
 We do not use Your personal data for automated decision-making that produces
 legal effects concerning You. Advertising personalization by Google is
 described under "Advertising".
+
+
+If You Are in the United Arab Emirates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data protects
+Your personal data. Besides the rights to access, correct and erase it and to
+withdraw consent, described above, You may ask Us to:
+
+  * Hand over Your data — give You the personal data You provided in a
+    structured, machine-readable form, or send it to another controller where
+    that is technically possible.
+
+  * Restrict — limit what We do with Your personal data, for example while We
+    check whether it is correct.
+
+  * Stop — stop processing Your personal data, including for direct marketing
+    and any profiling connected with it.
+
+  * Review an automated decision — have a person look again at a decision that
+    was made only by automated means and has legal or serious consequences for
+    You. We do not make such decisions at present.
+
+Write to grievance@shop-swiftly.in, as described above. If You are not
+satisfied with Our response, You may complain to the UAE Data Office, or to
+the authority that takes over its role.
+
+The right to nominate another person and the right to complain to the Data
+Protection Board of India come from Indian law and apply where that law does.
 
 
 Delete Your Personal Data
@@ -786,6 +921,8 @@ What is deleted:
   * Your carts and cart items.
 
   * Your price alerts and their price-check history.
+
+  * Your watchlists and the products saved in them.
 
   * Your registered device tokens, so You stop receiving push notifications.
 
@@ -886,9 +1023,11 @@ Personal Data Breach
 If We become aware of a personal data breach affecting Your personal data, We
 will notify the Data Protection Board of India and every affected user, in the
 form and within the time required by the Digital Personal Data Protection Act,
-2023 and the rules made under it. Notices to You will describe, as far as We
-know it, what happened, what data was involved, what We are doing about it,
-and what You can do to protect Yourself.
+2023 and the rules made under it. If it affects people in the UAE, We will
+also notify them and the UAE's data protection authority as Federal Decree-Law
+No. 45 of 2021 requires. Notices to You will describe, as far as We know it,
+what happened, what data was involved, what We are doing about it, and what
+You can do to protect Yourself.
 
 
 Children's Privacy
@@ -927,17 +1066,25 @@ purposes; they store preferences and a short-lived cache on Your device as
 described under "Data Stored Only on Your Device". Web views used for payment
 are opened in a private, non-persistent browsing session.
 
-Our website and the ads on it use cookies and similar technologies:
+The Web App, the ads in it and Our website use cookies and similar
+technologies:
 
-  * Strictly necessary — to keep You signed in, remember Your location and
-    preferences, and secure the site. These cannot be switched off without
-    breaking the site.
+  * Strictly necessary — in the Web App, to keep You signed in, remember Your
+    location and preferences, and secure it. These cannot be switched off
+    without breaking the Web App. Our website does not need any.
 
-  * Advertising — set by Google AdSense and its partners to serve and measure
-    ads, including personalized ads where permitted. See "Advertising" for how
-    to opt out.
+  * Advertising — in the Web App, set by Google AdSense and its partners to
+    serve and measure ads, including personalized ads where permitted. See
+    "Advertising" for how to opt out.
 
-  * Analytics — to understand aggregate usage of the site.
+  * Analytics — in the Web App and on Our website, set by Google Analytics.
+    Their names start with "_ga". They let it tell a returning browser from a
+    new one and count visits, and last up to two years. On Our website they
+    are not set for visitors in the European Economic Area, the United Kingdom
+    or Switzerland; for those visits Google Analytics receives only a signal
+    that a page was viewed, without a cookie. You can switch Google Analytics
+    off in Your browser with the add-on at
+    https://tools.google.com/dlpage/gaoptout.
 
 You can block or delete cookies in Your browser settings, though the Service
 may not work correctly without the strictly necessary ones. Where required by
@@ -965,7 +1112,8 @@ contact Our Grievance Officer:
 We will acknowledge Your grievance within 24 hours of receipt and resolve it
 within 15 days, or such shorter period as the law requires. If You are not
 satisfied with the outcome, You may escalate to the Data Protection Board of
-India.
+India or, if You are in the UAE, to the UAE Data Office or the authority that
+takes over its role.
 
 
 Affiliate Links and Commissions
@@ -985,8 +1133,7 @@ When You open a product link in the Service, We may:
     understand which comparisons are useful, to build the trending-searches
     and most-visited-store lists, to detect abuse, and to improve Our results.
 
-  * Append an affiliate or store identifier to the destination URL — for
-    example, Our Amazon Associates store id "shopswiftly02-21" — so that the
+  * Append an affiliate or store identifier to the destination URL so that the
     Marketplace can attribute the visit, and any resulting purchase, to Us.
 
 This identifier tells the Marketplace that You arrived from ShopSwiftly. We do

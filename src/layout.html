@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{robots}}
+  <!-- Site ownership check -->
+  <meta name='impact-site-verification' value='{{impact}}'>
+  <meta property="og:type" content="{{type}}">
+  <meta property="og:site_name" content="ShopSwiftly">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{site}}/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/Fraunces-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v={{styles}}">
+  {{head}}
+  {{analytics}}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="/">ShopSwiftly</a>
+      <nav aria-label="Main">
+        {{nav}}
+      </nav>
+      <a class="button small" href="/#get">Get the app</a>
+    </div>
+  </header>
+  <main id="main">
+{{body}}
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="wordmark">ShopSwiftly</p>
+      <nav aria-label="Footer">
+        <a href="/blog/">Blog</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="mailto:{{email}}">{{email}}</a>
+      </nav>
+      <p class="small-print">ShopSwiftly is an independent comparison service run by SoarTech, Uttarakhand, India. Store and brand names belong to their owners, who don’t sponsor or endorse it. © {{year}} SoarTech.</p>
+    </div>
+  </footer>
+</body>
+</html>

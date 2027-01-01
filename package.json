@@ -1,0 +1,13 @@
+{
+  "name": "shopswiftly-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "node build.mjs",
+    "deploy": "node deploy/publish.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.5"
+  }
+}
